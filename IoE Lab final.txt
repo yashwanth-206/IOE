@@ -1,0 +1,264 @@
+1.
+a.
+
+// Hardware - Blink Onboard LED
+
+void setup()
+{
+  pinMode(13, OUTPUT);
+
+}
+void loop()
+{
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}
+
+b.
+
+// Hardware - Blink LED on Pin 13 using direct port manipulation
+
+void setup() {
+
+  DDRB |= (1 << DDB5);
+}
+
+void loop() {
+  
+  PORTB ^= (1 << PORTB5);
+
+  delay(1000);
+}
+
+--------------------------------------------------------------------
+2.
+a.
+
+// Hardware - Blink pins 8 (PB0) and 9 (PB1) using direct port register manipulation
+// Toggle every 100 ms
+
+void setup() {
+  DDRB |= (1 << DDB0) | (1 << DDB1);
+}
+
+void loop() {
+  
+  PORTB ^= (1 << PORTB0) | (1 << PORTB1);
+
+  delay(100);
+}
+
+b.
+
+// Software - Blink an LED using wokwi simulation - Arduino
+
+https://wokwi.com/projects/446795104643984385
+
+
+----------------------------------------------------------------------
+3.
+a.
+
+//Hardware- To interface a temperature sensor (e.g., LM35) with Arduino
+
+const int sensorPin = A0;
+void setup() {
+  Serial.begin(9600);
+  Serial.println("Temperature Sensor Interface Starting...");
+}
+void loop() {
+  int sensorValue = analogRead(sensorPin);
+  float voltage = sensorValue * (5.0 / 1023.0);
+  float temperature = voltage * 100.0;
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  delay(1000);
+}
+
+b.
+
+// Software - Control an LED using a push button on the Wokwi simulator using a Raspberry Pi Pico
+
+https://wokwi.com/projects/446849173242885121
+
+---------------------------------------------------------------------------------------------
+
+4.
+a.
+//Hardware - Interfacing LM35 Temperature Sensor and Buzzer with Arduino to Implement a Threshold-based Alert System
+
+const int tempSensorPin = A0;
+const int buzzerPin = 9;
+const float thresholdTemp = 40.0;
+void setup() {
+  pinMode(tempSensorPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int analogValue = analogRead(tempSensorPin);
+  float voltage = (analogValue / 1023.0) * 5.0;
+  float temperature = voltage * 100.0;
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+  if (temperature > thresholdTemp) {
+    digitalWrite(buzzerPin, HIGH);
+  } else {
+    digitalWrite(buzzerPin, LOW);
+  }
+  delay(1000);
+}
+
+b.
+
+// Software - Blink two LEDs in wokwi - arduino
+
+https://wokwi.com/projects/446849173242885121
+
+
+------------------------------------------------------------------------------------------------
+5.
+a.
+
+// Hardware - Stepper Motor motion and positioning
+void setup() {
+  pinMode (8, OUTPUT);
+  pinMode (9, OUTPUT);
+  pinMode (10, OUTPUT);
+  pinMode (11, OUTPUT);
+}
+void loop() {
+  digitalWrite(8, HIGH);
+  delay(5);
+  digitalWrite(8, LOW);
+  delay(5);
+  digitalWrite(9, HIGH);
+  delay(5);
+  digitalWrite(9, LOW);
+  delay(5);
+  digitalWrite(10, HIGH);
+  delay(5);
+  digitalWrite(10, LOW);
+  delay(5);
+  digitalWrite(11, HIGH);
+  delay(5);
+  digitalWrite(11, LOW);
+  delay(5);
+}
+
+b.
+
+//Software - Blink LED in Wokwi
+void setup()
+{
+  pinMode(8, OUTPUT);
+}
+void loop()
+{
+  digitalWrite(8,HIGH);
+  delay(1000); // Wait for 1000 millisecond(s)
+  digitalWrite(8,LOW);
+  delay(1000); // Wait for 1000 millisecond(s)
+}
+ https://wokwi.com/projects/446794177099715585
+-----------------------------------------------------------------------------------
+6.
+a.
+
+// Hardware - Blink Onboard LED
+
+void setup()
+{
+  pinMode(13, OUTPUT);
+
+}
+void loop()
+{
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}
+
+b.
+
+// Software - Distance measurement Ultrasonic sensor in wokwi
+
+https://wokwi.com/projects/444674449555718145
+----------------------------------------------------------------------------------
+7.
+
+// temperature and humidity - thingspeak 
+
+https://wokwi.com/projects/444673169451588609
+
+
+---------------------------------------------------------------------------------
+8.
+
+//heart rate, body temp, humidity - wokwi
+
+https://wokwi.com/projects/444673746324847617
+
+---------------------------------------------------------------------------------------
+9.
+a.
+
+// Hardware - Blink pins 8 (PB0) and 9 (PB1) using direct port register manipulation
+// Toggle every 100 ms
+
+void setup() {
+  DDRB |= (1 << DDB0) | (1 << DDB1);
+}
+
+void loop() {
+  
+  PORTB ^= (1 << PORTB0) | (1 << PORTB1);
+
+  delay(100);
+}
+
+b.
+//Software - Blink LED in Wokwi
+https://wokwi.com/projects/446795104643984385
+
+-----------------------------------------------------------------------------------------
+10.
+a.
+// Hardware - Blink Onboard LED
+
+void setup()
+{
+  pinMode(13, OUTPUT);
+
+}
+void loop()
+{
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}
+
+b.
+
+// Hardware - Blink LED on Pin 13 using direct port manipulation
+
+void setup() {
+
+  DDRB |= (1 << DDB5);
+}
+
+void loop() {
+  
+  PORTB ^= (1 << PORTB5);
+
+  delay(1000);
+}
+--------------------------------------------------------------------------------------------
+
+
